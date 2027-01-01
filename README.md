@@ -132,6 +132,9 @@ The release workflow (`.github/workflows/android.yml`) is configured for manual 
   <img src="assets/readme/features.svg" alt="Sketch UI, full-colour artwork, redesigned player, liked songs and history, listening board, in-app updater" width="100%" />
 </p>
 
+> [!NOTE]
+> Morphix is developed and managed by **Abhinit Kumar** ([ShadowByte01](https://github.com/ShadowByte01)) under **Xentara**. The **UI**, **Sketch UI Design System** (`Light` paper / `Dark` blackboard), **Now Playing Player**, **Persistent Liked Songs System**, **Timestamped Listening History System**, **Whiteboard/Blackboard Listening Experience Board**, **Automatic Onboarding Name Restore**, **Official Morphix Brand Assets**, and **Connected GitHub In-App Updater** are all designed and maintained by Abhinit Kumar, built on top of the open-source audio and streaming baseline of [BitChord](https://github.com/TeamBitChord/BitChord) by Kushagra Singh.
+
 ### Repository structure
 
 ```text
@@ -153,7 +156,7 @@ docs/           Additional feature documentation
 
 ## Credits and license
 
-Morphix is developed and maintained by **Abhinit Kumar** ([ShadowByte01](https://github.com/ShadowByte01)) under **Xentara**. It uses [BitChord](https://github.com/TeamBitChord/BitChord) by Kushagra Singh as its base.
+Morphix is developed and maintained by **Abhinit Kumar** ([ShadowByte01](https://github.com/ShadowByte01)) under **Xentara**.
 
 - **Application Source Code:** GNU General Public License v3.0 — see [LICENSE](LICENSE).
 - **Fonts & Third-Party Libraries:** See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the [LICENSES/](LICENSES/) folder.
