@@ -51,6 +51,11 @@ val listenTogetherServer: String = (
         ?: System.getenv("LISTEN_TOGETHER_SERVER")
         ?: ""
     ).trim().trimEnd('/')
+val morphixReleaseRepo: String = (
+    localProps.getProperty("MORPHIX_RELEASE_REPO")
+        ?: System.getenv("MORPHIX_RELEASE_REPO")
+        ?: ""
+    ).trim().trim('/')
 
 /*
  * Bump this by hand before cutting each sideloaded test build ("beta2",
@@ -112,6 +117,11 @@ android {
         // the updater installs the TV app here, never the phone app. See
         // AppUpdateChecker.apkAssetUrl.
         buildConfigField("String", "UPDATE_APK_PREFIX", "\"MorphixTV-\"")
+        buildConfigField(
+            "String",
+            "RELEASE_REPO",
+            "\"${morphixReleaseRepo.replace("\\", "\\\\").replace("\"", "\\\"")}\"",
+        )
     }
 
     splits {
