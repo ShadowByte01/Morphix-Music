@@ -54,7 +54,7 @@ val listenTogetherServer: String = (
 val morphixReleaseRepo: String = (
     localProps.getProperty("MORPHIX_RELEASE_REPO")
         ?: System.getenv("MORPHIX_RELEASE_REPO")
-        ?: ""
+        ?: "ShadowByte01/Morphix-Music"
     ).trim().trim('/')
 
 /*

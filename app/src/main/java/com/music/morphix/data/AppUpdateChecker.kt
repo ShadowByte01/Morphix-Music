@@ -291,12 +291,18 @@ object AppUpdateChecker {
         supportedAbis: List<String>,
         prefix: String,
     ): UpdateAsset? {
+        val prefixes = if (prefix.equals("Morphix-", ignoreCase = true)) {
+            listOf("Morphix-", "Morphix.", "Morphix ", "Mhorphix-", "Mhorphix.", "Mhorphix ")
+        } else {
+            listOf(prefix)
+        }
+        val knownAbis = listOf("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
         val apks = release["assets"]?.jsonArray
             ?.mapNotNull { it as? JsonObject }
             ?.mapNotNull { asset ->
                 val name = asset["name"]?.jsonPrimitive?.contentOrNull ?: return@mapNotNull null
                 val url = asset["browser_download_url"]?.jsonPrimitive?.contentOrNull ?: return@mapNotNull null
-                val ours = name.startsWith(prefix, ignoreCase = true) &&
+                val ours = prefixes.any { name.startsWith(it, ignoreCase = true) } &&
                     name.endsWith(".apk", ignoreCase = true) &&
                     asset["state"]?.jsonPrimitive?.contentOrNull == "uploaded"
                 if (!ours) return@mapNotNull null
@@ -307,13 +313,24 @@ object AppUpdateChecker {
                 UpdateAsset(name, url, digest, size)
             }
             .orEmpty()
+        // Never pick a debug build if any release build is available.
+        val releaseApks = apks.filterNot {
+            it.name.substringBeforeLast('.').endsWith("-debug", ignoreCase = true)
+        }
+        val pool = if (releaseApks.isNotEmpty()) releaseApks else apks
 
         supportedAbis.forEach { abi ->
-            apks.firstOrNull { it.name.substringBeforeLast('.').endsWith("_$abi", ignoreCase = true) }
-                ?.let { return it }
+            pool.firstOrNull {
+                val base = it.name.substringBeforeLast('.')
+                base.endsWith("_$abi", ignoreCase = true) ||
+                    base.endsWith("-$abi", ignoreCase = true) ||
+                    base.endsWith("-$abi-release", ignoreCase = true) ||
+                    base.endsWith("_$abi-release", ignoreCase = true)
+            }?.let { return it }
         }
-        return apks.firstOrNull { asset ->
-            asset.name.substringBeforeLast('.').substringAfter(prefix).none { it == '_' }
+        return pool.firstOrNull { asset ->
+            val base = asset.name.substringBeforeLast('.')
+            knownAbis.none { abi -> base.contains(abi, ignoreCase = true) }
         }
     }
 

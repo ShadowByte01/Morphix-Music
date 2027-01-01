@@ -68,7 +68,7 @@ val addonAuthServer: String = (
 val morphixReleaseRepo: String = (
     localProps.getProperty("MORPHIX_RELEASE_REPO")
         ?: System.getenv("MORPHIX_RELEASE_REPO")
-        ?: ""
+        ?: "ShadowByte01/Morphix-Music"
     ).trim().trim('/')
 if (addonAuthServer.isEmpty()) {
     logger.warn("ADDON_AUTH_SERVER is not set (local.properties): addons that ask for Morphix auth won't work in this build.")
