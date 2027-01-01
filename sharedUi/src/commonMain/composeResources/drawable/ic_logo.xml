@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <!-- Symmetrical Morphix musical-note M monogram -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M29,18 C32,16 36,17 39,20 L50,36 L61,20 C64,17 68,16 71,18 C74,20 75,24 75,28 L75,70 C75,79 67,86 58,86 C50,86 44,80 44,72 C44,64 51,58 60,58 C63,58 65,59 67,60 L67,31 L53,51 C51.5,53 48.5,53 47,51 L33,31 L33,70 C33,79 25,86 16,86 C8,86 2,80 2,72 C2,64 9,58 18,58 C21,58 23,59 25,60 L25,28 C25,24 26,20 29,18 Z" />
+</vector>

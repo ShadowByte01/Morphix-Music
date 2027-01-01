@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Hand-sketched frame -->
+    <path
+        android:pathData="M24,24 Q54,22 84,24 Q86,54 84,84 Q54,86 24,84 Q22,54 24,24 Z"
+        android:strokeWidth="2.6"
+        android:strokeColor="#1A1A1A"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Morphix hand-drawn M monogram -->
+    <path
+        android:pathData="M36,72 L37,37 L54,58 L71,36 L72,72"
+        android:strokeWidth="5.2"
+        android:strokeColor="#1A1A1A"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M37,71 L36,38 L54,59 L72,37 L71,71"
+        android:strokeWidth="2.0"
+        android:strokeColor="#1A1A1A"
+        android:strokeAlpha="0.55"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

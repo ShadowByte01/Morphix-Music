@@ -1,0 +1,22 @@
+# Android Auto's start-up path. Profiles recorded from the phone UI (#2053) can't reach it:
+# only a trusted controller such as Android Auto may bind the library session, so the generator
+# can't record it. Without these rules the car path is only precompiled while a blanket
+# wildcard profile is in place.
+HSPLcom/music/morphix/playback/PlaybackService$MediaLibraryCallback;->**(**)**
+HSPLcom/music/morphix/playback/PlaybackService$MediaLibraryCallback$*;->**(**)**
+HSPLcom/music/morphix/playback/CarArtwork;->**(**)**
+HSPLcom/music/morphix/playback/CarArtworkProvider;->**(**)**
+HSPLcom/music/morphix/playback/ShortLivedCache;->**(**)**
+HSPLcom/music/morphix/playback/PlaybackService;->*forCar*(**)**
+HSPLcom/music/morphix/playback/PlaybackService;->*withInlineCovers*(**)**
+HSPLcom/music/morphix/playback/PlaybackService;->*createFolderItem*(**)**
+HSPLcom/music/morphix/playback/PlaybackService;->*createGridPlaylistItem*(**)**
+HSPLcom/music/morphix/playback/PlaybackService;->*createInfoItem*(**)**
+HSPLcom/music/morphix/playback/PlaybackService;->*loadFailedItem*(**)**
+HSPLcom/music/morphix/playback/PlaybackService;->*autoBrowseItems*(**)**
+HSPLcom/music/morphix/playback/PlaybackService;->*browsePage*(**)**
+HSPLcom/music/morphix/playback/PlaybackService;->*fetchBrowsePage*(**)**
+HSPLcom/music/morphix/playback/PlaybackService;->*browseItemToGridItem*(**)**
+HSPLcom/music/morphix/playback/PlaybackService;->*buildContentStyleBundle*(**)**
+HSPLcom/music/morphix/playback/PlaybackService;->*playableStyleFor*(**)**
+HSPLcom/music/morphix/playback/PlaybackService;->*paginate*(**)**

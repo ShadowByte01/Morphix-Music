@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_200">#FF1A1A1A</color>
+    <color name="purple_500">#FF1A1A1A</color>
+    <color name="purple_700">#FF1A1A1A</color>
+    <color name="teal_200">#FF6B6B6B</color>
+    <color name="teal_700">#FF1A1A1A</color>
+    <color name="black">#FF111111</color>
+    <color name="white">#FFFAFAF7</color>
+    <!-- Strict monochrome Sketch UI palette -->
+    <color name="morphix_red">#FF1A1A1A</color>
+    <color name="morphix_red_light">#FF6B6B6B</color>
+    <color name="sketch_paper">#FFFAFAF7</color>
+    <color name="sketch_paper_dark">#FF111111</color>
+    <color name="sketch_ink">#FF1A1A1A</color>
+    <color name="sketch_ink_dark">#FFF5F5F0</color>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sketch UI dark mode: black paper with white ink outlines. -->
+    <style name="Theme.Morphix" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/sketch_paper_dark</item>
+        <item name="android:statusBarColor">@color/sketch_paper_dark</item>
+        <item name="android:navigationBarColor">@color/sketch_paper_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.Morphix.Car" parent="">
+        <item name="colorPrimary">@color/sketch_ink_dark</item>
+        <item name="colorPrimaryDark">@color/sketch_ink_dark</item>
+        <item name="colorAccent">@color/sketch_ink_dark</item>
+        <item name="android:colorPrimary">@color/sketch_ink_dark</item>
+        <item name="android:colorPrimaryDark">@color/sketch_ink_dark</item>
+        <item name="android:colorAccent">@color/sketch_ink_dark</item>
+    </style>
+</resources>
