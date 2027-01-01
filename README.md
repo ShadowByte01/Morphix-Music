@@ -10,9 +10,12 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: GPL-3.0" src="https://img.shields.io/badge/License-GPL--3.0-111111.svg?style=flat-square" /></a>
-  <img alt="Version" src="https://img.shields.io/badge/Version-1.3-111111.svg?style=flat-square" />
+  <img alt="Version" src="https://img.shields.io/badge/Version-1.4-111111.svg?style=flat-square" />
   <img alt="Platform" src="https://img.shields.io/badge/Platform-Android-111111.svg?style=flat-square" />
 </p>
+
+> [!NOTE]
+> Morphix is developed and maintained by **ShadowByte01**, featuring the original **Sketch UI Design System** (`Light` paper / `Dark` blackboard), **Full-Color Artwork Rendering**, **Redesigned Now Playing Player**, **Persistent Liked Songs & Timestamped History**, **Whiteboard/Blackboard Listening Experience Board**, **Automatic Onboarding Name Restore**, **Official Morphix Brand Assets**, and a **Connected GitHub In-App Updater**, built on top of the open-source streaming and audio baseline of [BitChord](https://github.com/TeamBitChord/BitChord) by Kushagra Singh.
 
 ---
 
