@@ -1,9 +1,8 @@
 <p align="center">
-  <img src="assets/readme/hero.svg" alt="Morphix Music, a hand-drawn sketch-themed music player for Android" width="100%" />
+  <img src="Banner.png" alt="Morphix Music banner" width="100%" />
 </p>
-
 <p align="center">
-  <a href="https://github.com/ShadowByte01/Morphix-Music/releases/latest"><img src="assets/readme/download.svg" alt="Download on Android" width="420" /></a>
+  A minimalist, hand-drawn sketch-themed music player for Android.
 </p>
 <p align="center">
   <a href="LICENSE"><img alt="License: GPL-3.0" src="https://img.shields.io/badge/License-GPL--3.0-111111.svg?style=flat-square" /></a>
@@ -18,15 +17,10 @@
   <img src="assets/readme/features.svg" alt="Sketch UI, full-colour artwork, redesigned player, liked songs and history, listening board, in-app updater" width="100%" />
 </p>
 
-<details>
-<summary><b>More under the hood</b></summary>
-
 - Lyrics, Output, Listen Together and Queue are one tap away on Now Playing, with a 4:3 portrait mode.
 - Folders for Downloads, Local Music, Liked Songs, Songs and History.
 - Liked Songs, history and your name are kept in Android Auto Backup and mirrored to `Documents/Morphix/`.
 - Modules for phone, Android TV and Wear OS, native C++ audio helpers and a Go Listen Together service.
-
-</details>
 
 <p align="center">
   <img src="assets/readme/title-themes.svg" alt="Paper by day, blackboard by night" width="100%" />
@@ -36,21 +30,18 @@
 </p>
 
 <p align="center">
-  <img src="assets/readme/title-get.svg" alt="Get Morphix" width="100%" />
+  <img src="assets/readme/title-get.svg" alt="Download" width="100%" />
 </p>
 <p align="center">
-  <a href="https://github.com/ShadowByte01/Morphix-Music/releases/latest"><img src="assets/readme/download.svg" alt="Download on Android" width="420" /></a>
+  <a href="https://github.com/ShadowByte01/Morphix-Music/releases/latest"><img src="https://img.shields.io/badge/Available_on-Android-111111?style=for-the-badge&logo=android&logoColor=3DDC84" alt="Available on Android" height="40" /></a>
 </p>
 <p align="center">
-  Tap the button, then grab the APK under <b>Assets</b> on the latest release.
+  Grab the latest signed APK from the <a href="https://github.com/ShadowByte01/Morphix-Music/releases">Releases</a> page. Sideloading requires enabling "Install unknown apps" for whichever app you download it with.
 </p>
 
 <p align="center">
   <img src="assets/readme/title-build.svg" alt="Build it yourself" width="100%" />
 </p>
-
-<details>
-<summary><b>Build instructions</b></summary>
 
 ### Prerequisites
 
@@ -90,10 +81,7 @@ The release workflow (`.github/workflows/android.yml`) is configured for manual 
 - `KEY_PASSWORD`
 - Optional: `LASTFM_API_KEY`, `LASTFM_SECRET`, `LISTEN_TOGETHER_SERVER`, `ADDON_AUTH_SERVER`
 
-</details>
-
-<details>
-<summary><b>Repository structure</b></summary>
+## Repository structure
 
 ```text
 app/            Android phone application
@@ -108,8 +96,6 @@ LICENSES/       Bundled font and native library licenses
 docs/           Additional feature documentation
 ```
 
-</details>
-
 ## Credits and license
 
 Morphix is made by **Abhinit Kumar** ([ShadowByte01](https://github.com/ShadowByte01)) under **Xentara**. It is built on the open-source streaming and audio baseline of [BitChord](https://github.com/TeamBitChord/BitChord) by Kushagra Singh.
@@ -123,5 +109,5 @@ Morphix is made by **Abhinit Kumar** ([ShadowByte01](https://github.com/ShadowBy
 See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md).
 
 <p align="center">
-  <img src="assets/readme/footer.svg" alt="Made with love by Abhinit Kumar. A Xentara project under GPL-3.0" width="100%" />
+  Made with love by <b>Abhinit Kumar</b>
 </p>
