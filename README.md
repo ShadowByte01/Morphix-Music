@@ -156,7 +156,7 @@ docs/           Additional feature documentation
 
 ## Credits and license
 
-Morphix is developed and maintained by **Abhinit Kumar** ([ShadowByte01](https://github.com/ShadowByte01)) under **Xentara**. Special thanks to [BitChord](https://github.com/TeamBitChord/BitChord) by Kushagra Singh for providing the open-source audio and streaming baseline.
+Morphix is developed and maintained by **Abhinit Kumar** ([ShadowByte01](https://github.com/ShadowByte01)) under **Xentara**.
 
 - **Application Source Code:** GNU General Public License v3.0 — see [LICENSE](LICENSE).
 - **Fonts & Third-Party Libraries:** See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the [LICENSES/](LICENSES/) folder.
