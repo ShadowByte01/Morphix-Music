@@ -1,40 +1,56 @@
 <p align="center">
-  <img src="Banner.png" alt="Morphix Banner" width="100%" />
+  <img src="assets/readme/hero.svg" alt="Morphix Music, a hand-drawn sketch-themed music player for Android" width="100%" />
 </p>
-
-<h1 align="center">Morphix</h1>
 
 <p align="center">
-  A minimalist, hand-drawn sketch-themed music player for Android.
+  <a href="https://github.com/ShadowByte01/Morphix-Music/releases/latest"><img src="assets/readme/download.svg" alt="Download on Android" width="420" /></a>
 </p>
-
 <p align="center">
   <a href="LICENSE"><img alt="License: GPL-3.0" src="https://img.shields.io/badge/License-GPL--3.0-111111.svg?style=flat-square" /></a>
-  <img alt="Version" src="https://img.shields.io/badge/Version-1.4-111111.svg?style=flat-square" />
-  <img alt="Platform" src="https://img.shields.io/badge/Platform-Android-111111.svg?style=flat-square" />
+  <a href="https://github.com/ShadowByte01/Morphix-Music/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ShadowByte01/Morphix-Music?style=flat-square&color=111111" /></a>
+  <img alt="Platform: Android" src="https://img.shields.io/badge/Platform-Android-111111.svg?style=flat-square" />
 </p>
 
-> [!NOTE]
-> Morphix is developed and maintained by **ShadowByte01**, featuring the original **Sketch UI Design System** (`Light` paper / `Dark` blackboard), **Full-Color Artwork Rendering**, **Redesigned Now Playing Player**, **Persistent Liked Songs & Timestamped History**, **Whiteboard/Blackboard Listening Experience Board**, **Automatic Onboarding Name Restore**, **Official Morphix Brand Assets**, and a **Connected GitHub In-App Updater**, built on top of the open-source streaming and audio baseline of [BitChord](https://github.com/TeamBitChord/BitChord) by Kushagra Singh.
+<p align="center">
+  <img src="assets/readme/title-features.svg" alt="What's inside" width="100%" />
+</p>
+<p align="center">
+  <img src="assets/readme/features.svg" alt="Sketch UI, full-colour artwork, redesigned player, liked songs and history, listening board, in-app updater" width="100%" />
+</p>
 
----
+<details>
+<summary><b>More under the hood</b></summary>
 
-## Features
+- Lyrics, Output, Listen Together and Queue are one tap away on Now Playing, with a 4:3 portrait mode.
+- Folders for Downloads, Local Music, Liked Songs, Songs and History.
+- Liked Songs, history and your name are kept in Android Auto Backup and mirrored to `Documents/Morphix/`.
+- Modules for phone, Android TV and Wear OS, native C++ audio helpers and a Go Listen Together service.
 
-- **Hand-drawn Sketch UI** — Minimal black-and-white notebook styling using the **Patrick Hand** font (Light paper theme by default, plus inverted Dark blackboard mode).
-- **Full-Color Artwork** — Keeps all album covers, thumbnails, and music videos in their real, vivid colors while keeping chrome and controls in sketch style.
-- **Redesigned Now Playing Player** — Full-screen cover art with smooth blending, 4:3 portrait mode, high-contrast live lyric preview, wobbly seek bar, flat transport glyphs, and quick access to Lyrics, Output, Listen Together, and Queue.
-- **Library, Liked Songs & History** — Dedicated folders for **Downloads**, **Local Music**, **Liked Songs**, **Songs**, and timestamped **History** (works signed in or signed out).
-- **Classroom-Style Listening Board** — Replay stats styled as a whiteboard (light theme) or blackboard (dark theme).
-- **On-Device Persistence** — Liked Songs, Listening History, and your onboarding name are persisted in Android Auto Backup (`morphix_local_history.xml`) and mirrored to `Documents/Morphix/morphix_userdata.json`.
-- **In-App GitHub Updater** — Checks GitHub Releases, posts an update notification, and offers both in-app download and a link to the Releases page.
-- **Multi-Platform Modules** — Includes `app/` (phone), `shared/`, `sharedUi/`, `tv/` (Android TV), `wearos/` (Wear OS), `native/` (C++ audio helpers), and `backend/` (Go Listen Together service).
+</details>
 
-## Downloads / Releases
+<p align="center">
+  <img src="assets/readme/title-themes.svg" alt="Paper by day, blackboard by night" width="100%" />
+</p>
+<p align="center">
+  <img src="assets/readme/themes.svg" alt="Light paper and dark blackboard themes" width="100%" />
+</p>
 
-Pre-built APKs are not committed to the source repository. Publish or download builds from this repository's **Releases** page.
+<p align="center">
+  <img src="assets/readme/title-get.svg" alt="Get Morphix" width="100%" />
+</p>
+<p align="center">
+  <a href="https://github.com/ShadowByte01/Morphix-Music/releases/latest"><img src="assets/readme/download.svg" alt="Download on Android" width="420" /></a>
+</p>
+<p align="center">
+  Tap the button, then grab the APK under <b>Assets</b> on the latest release.
+</p>
 
-## Building From Source
+<p align="center">
+  <img src="assets/readme/title-build.svg" alt="Build it yourself" width="100%" />
+</p>
+
+<details>
+<summary><b>Build instructions</b></summary>
 
 ### Prerequisites
 
@@ -74,7 +90,10 @@ The release workflow (`.github/workflows/android.yml`) is configured for manual 
 - `KEY_PASSWORD`
 - Optional: `LASTFM_API_KEY`, `LASTFM_SECRET`, `LISTEN_TOGETHER_SERVER`, `ADDON_AUTH_SERVER`
 
-## Repository Structure
+</details>
+
+<details>
+<summary><b>Repository structure</b></summary>
 
 ```text
 app/            Android phone application
@@ -89,7 +108,11 @@ LICENSES/       Bundled font and native library licenses
 docs/           Additional feature documentation
 ```
 
-## Licensing
+</details>
+
+## Credits and license
+
+Morphix is made by **Abhinit Kumar** ([ShadowByte01](https://github.com/ShadowByte01)) under **Xentara**. It is built on the open-source streaming and audio baseline of [BitChord](https://github.com/TeamBitChord/BitChord) by Kushagra Singh.
 
 - **Application Source Code:** GNU General Public License v3.0 — see [LICENSE](LICENSE).
 - **Fonts & Third-Party Libraries:** See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the [LICENSES/](LICENSES/) folder.
@@ -97,7 +120,8 @@ docs/           Additional feature documentation
   - `Vazirmatn` — SIL Open Font License 1.1 ([OFL-Vazirmatn.txt](LICENSES/OFL-Vazirmatn.txt))
   - `DST Decoder` — LGPL-2.1-or-later ([LGPL-2.1-DST.txt](LICENSES/LGPL-2.1-DST.txt))
 
-## Contributing & Security
+See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md).
 
-- Please read [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) before contributing.
-- To report a security issue privately, follow [SECURITY.md](SECURITY.md).
+<p align="center">
+  <img src="assets/readme/footer.svg" alt="Made with love by Abhinit Kumar. A Xentara project under GPL-3.0" width="100%" />
+</p>
