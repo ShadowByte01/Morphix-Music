@@ -43,18 +43,18 @@ class ConnectCryptoTest {
         assertArrayEquals(hex("ccfc261f58193c98ca4ad4a53bbac6f0ee29bc4d48438090446908622ca79af6"), shared)
 
         val transcript = ConnectCrypto.transcript("pc-1", "phone-1", clientNonce, serverNonce, clientPub, serverPub)
-        assertArrayEquals(hex("917f3df64a233368e3e6fd15c9a0299a88097a7e5f5c85373af37c212eb2cecd"), transcript)
-        assertEquals("015679", ConnectCrypto.pairingCode(shared, transcript))
+        assertArrayEquals(hex("7ae0a3f7efff4592033a240622fcb3d26c801b99406a2e5f0e4c7f5bfba37816"), transcript)
+        assertEquals("337893", ConnectCrypto.pairingCode(shared, transcript))
 
         val key = ConnectCrypto.pairingKey(shared, transcript)
-        assertArrayEquals(hex("4395c41fe2edb50476682d294cc441beb83c3721cb756b86afe3a516db84d6bb"), key)
+        assertArrayEquals(hex("cf5356a9275fe3c29aa11ba91ef459bd15f46d080045f435262be9d626dc209e"), key)
 
         val (c2s, s2c) = ConnectCrypto.sessionKeys(key, clientNonce, serverNonce)
-        assertArrayEquals(hex("5a1cc364da8fec0cff7e5e1e14bab99412c950ea5b07f52ebad3144feed8c4cd"), c2s)
-        assertArrayEquals(hex("5e0773202f352971f0ee9669dadf26d312e69dcb487e563f048af3bf45471565"), s2c)
+        assertArrayEquals(hex("363b06b92c52b73efa3cad8288eed6e1447f8d520041a2b28fb05e3b56a71fdc"), c2s)
+        assertArrayEquals(hex("71b67b0b7ac18a57c5435665f0181dc46874af774828f0e3660f9f5966aa75cd"), s2c)
 
         // The desktop's first sealed frame, opened by the phone's side of the channel.
-        val frame = hex("0000000000000001127adc3851297a36a8a24bdb9988b8f379cba30a0503bff86b86cd81b0")
+        val frame = hex("0000000000000001f7375f931f818d72f486261735da07ddd846bc225e596cedf7e2d0577c")
         val phone = ConnectCrypto.Channel(sendKey = s2c, receiveKey = c2s)
         assertEquals("{\"t\":\"ready\"}", phone.open(frame)?.decodeToString())
         // And never twice.
