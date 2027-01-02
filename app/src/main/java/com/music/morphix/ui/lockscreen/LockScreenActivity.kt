@@ -73,11 +73,22 @@ class LockScreenActivity : ComponentActivity() {
             @Suppress("DEPRECATION")
             window.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED)
         }
+        val initialDark = AppSettings.lockScreenDarkTheme.value
         enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.dark(AndroidColor.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.dark(AndroidColor.TRANSPARENT),
+            statusBarStyle = if (initialDark) {
+                SystemBarStyle.dark(AndroidColor.TRANSPARENT)
+            } else {
+                SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT)
+            },
+            navigationBarStyle = if (initialDark) {
+                SystemBarStyle.dark(AndroidColor.TRANSPARENT)
+            } else {
+                SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT)
+            },
         )
-        window.setBackgroundDrawableResource(android.R.color.black)
+        window.setBackgroundDrawableResource(
+            if (initialDark) android.R.color.black else android.R.color.white,
+        )
         // The player draws its own home indicator, as the lock screen it is
         // modelled on does; the system's bar comes back with an edge swipe.
         WindowCompat.getInsetsController(window, window.decorView).apply {
@@ -109,13 +120,20 @@ class LockScreenActivity : ComponentActivity() {
             val enabled by AppSettings.lockScreenPlayer.collectAsStateWithLifecycle()
             val keepAwake by AppSettings.lockScreenKeepAwake.collectAsStateWithLifecycle()
             val quickActions by AppSettings.lockScreenQuickActions.collectAsStateWithLifecycle()
+            val lockDarkTheme by AppSettings.lockScreenDarkTheme.collectAsStateWithLifecycle()
             LaunchedEffect(enabled) { if (!enabled) finishQuietly() }
+            LaunchedEffect(lockDarkTheme) {
+                WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = !lockDarkTheme
+                window.setBackgroundDrawableResource(
+                    if (lockDarkTheme) android.R.color.black else android.R.color.white,
+                )
+            }
             DisposableEffect(keepAwake) {
                 if (keepAwake) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                 onDispose { window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) }
             }
             BackHandler { dismissToSystemLockScreen() }
-            MorphixTheme(darkTheme = true, font = appFont) {
+            MorphixTheme(darkTheme = lockDarkTheme, font = appFont) {
                 LockScreenPlayer(
                     unlockCancels = unlockCancels,
                     onUnlock = ::requestUnlock,

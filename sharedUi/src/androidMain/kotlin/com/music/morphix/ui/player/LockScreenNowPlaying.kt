@@ -60,6 +60,7 @@ import com.music.morphix.sharedui.resources.widget_previous
 import com.music.morphix.ui.components.ExplicitBadge
 import com.music.morphix.ui.icons.MorphixIcons
 import com.music.morphix.ui.haptics.Haptic
+import com.music.morphix.ui.sketch.SketchTheme
 import java.util.Locale
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
@@ -96,12 +97,12 @@ fun LockScreenNowPlaying(
     swipe: LockScreenTrackSwipe,
     modifier: Modifier = Modifier,
 ) {
-    CompositionLocalProvider(LocalPlayerChrome provides true) {
+    CompositionLocalProvider(LocalPlayerChrome provides false) {
         Column(modifier.fillMaxWidth()) {
             SlidingSongInfo(
                 song = song,
                 transition = swipe.transition,
-                modifier = Modifier.fillMaxWidth().additiveChrome(true),
+                modifier = Modifier.fillMaxWidth(),
             ) { infoSong -> LockCredits(infoSong) }
             Spacer(Modifier.height(10.dp))
             LockScrubber(positionMs = positionMs, durationMs = durationMs, onSeek = onSeek)
@@ -130,18 +131,17 @@ fun LockScreenNowPlaying(
  */
 @Composable
 private fun LockCredits(song: Song) {
+    val sketch = SketchTheme.colors
     var titleOverflowing by remember(song.videoId) { mutableStateOf(false) }
-    val artistColor = chromeWhite(0.55f)
-    // The blend is on the sliding box round both blocks: a layer per block
-    // would add each onto the other mid-slide rather than onto the cover.
+    val artistColor = sketch.graphite
     Column(
         Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         MarqueeText(
             text = song.title,
-            style = MaterialTheme.typography.titleLarge.copy(fontSize = LOCK_CREDIT_SIZE),
-            color = Color.White,
+            style = MaterialTheme.typography.titleLarge.copy(fontSize = LOCK_CREDIT_SIZE, fontWeight = FontWeight.W700),
+            color = sketch.ink,
             leading = if (song.isExplicit == true) {
                 { ExplicitBadge(color = artistColor) }
             } else {
@@ -164,19 +164,19 @@ private val LOCK_CREDIT_SIZE = 18.sp
 /** Elapsed, the bar, and what is left; dragged, it scrubs and seeks on letting go. */
 @Composable
 private fun LockScrubber(positionMs: () -> Long, durationMs: Long, onSeek: (Long) -> Unit) {
+    val sketch = SketchTheme.colors
     var scrub by remember { mutableStateOf<Float?>(null) }
     val duration = durationMs.coerceAtLeast(0L)
     val played = scrub?.let { (it * duration).toLong() } ?: positionMs().coerceIn(0L, duration)
     val fraction = scrub ?: if (duration > 0) played.toFloat() / duration else 0f
     val timeStyle = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp)
-    val timeColor = brightRowInk()
-    val ink = sliderInk()
+    val timeColor = sketch.graphite
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(
             text = lockTime(played),
             style = timeStyle,
             color = timeColor,
-            modifier = Modifier.widthIn(min = 36.dp).brightRowChrome(true),
+            modifier = Modifier.widthIn(min = 36.dp),
         )
         ThinSlider(
             value = fraction.coerceIn(0f, 1f),
@@ -187,17 +187,17 @@ private fun LockScrubber(positionMs: () -> Long, durationMs: Long, onSeek: (Long
             },
             idleHeight = 6.dp,
             activeHeight = 11.dp,
-            vibrant = ink != null,
-            activeColor = ink?.active ?: Color.White.copy(alpha = 0.92f),
-            inactiveColor = ink?.inactive ?: Color.White.copy(alpha = 0.26f),
-            markerColor = ink?.marker ?: Color.White.copy(alpha = 0.5f),
+            vibrant = false,
+            activeColor = sketch.ink,
+            inactiveColor = sketch.ink.copy(alpha = 0.25f),
+            markerColor = sketch.ink.copy(alpha = 0.50f),
             modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
         )
         Text(
             text = "-" + lockTime((duration - played).coerceAtLeast(0L)),
             style = timeStyle.copy(textAlign = TextAlign.End),
             color = timeColor,
-            modifier = Modifier.widthIn(min = 40.dp).brightRowChrome(true),
+            modifier = Modifier.widthIn(min = 40.dp),
         )
     }
 }
@@ -207,7 +207,7 @@ private fun lockTime(ms: Long): String {
     return "%d:%02d".format(Locale.ROOT, total / 60, total % 60)
 }
 
-/** Star, previous, play/pause, next and output — the main player's glyphs, card-sized. */
+/** Star, previous, play/pause, next and lyrics — crisp Sketch ink glyphs. */
 @Composable
 private fun LockTransport(
     isPlaying: Boolean,
@@ -222,6 +222,7 @@ private fun LockTransport(
     lyricsOpen: Boolean,
     onToggleLyrics: () -> Unit,
 ) {
+    val sketch = SketchTheme.colors
     val reduceAnimation by PlayerSettings.reduceAnimation.collectAsStateWithLifecycle()
     val previousMotion = rememberPlayerSkipMotion(active = true, reduceMotion = reduceAnimation)
     val nextMotion = rememberPlayerSkipMotion(active = true, reduceMotion = reduceAnimation)
@@ -238,14 +239,13 @@ private fun LockTransport(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (canLike) {
-            // Dodged into the cover as the lyrics glyph is, outlined or filled.
             BottomGlyph(
                 icon = if (liked) MorphixIcons.StarFilled else MorphixIcons.Star,
                 contentDescription = stringResource(if (liked) Res.string.remove_from_liked else Res.string.like),
                 onClick = onToggleLike,
                 haptic = if (liked) Haptic.ToggleOff else Haptic.ToggleOn,
                 iconSize = 25.dp,
-                vibrant = true,
+                vibrant = false,
             )
         } else {
             Spacer(Modifier.size(34.dp))
@@ -263,7 +263,7 @@ private fun LockTransport(
         )
         if (isLoading && !isPlaying) {
             Box(Modifier.size(LOCK_TOUCH_SIZE), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(color = Color.White, strokeWidth = 2.5.dp, modifier = Modifier.size(26.dp))
+                CircularProgressIndicator(color = sketch.ink, strokeWidth = 2.5.dp, modifier = Modifier.size(26.dp))
             }
         } else {
             TransportGlyph(
@@ -287,14 +287,12 @@ private fun LockTransport(
             haptic = Haptic.SkipNext,
             skipMotion = nextMotion,
         )
-        // The main player's own lyrics button: dodged into the cover, and lit
-        // while the lyrics are up.
         BottomGlyph(
             icon = MorphixIcons.LyricsQuote,
             contentDescription = stringResource(if (lyricsOpen) Res.string.close_lyrics else Res.string.open_lyrics),
             onClick = onToggleLyrics,
             highlighted = lyricsOpen,
-            vibrant = true,
+            vibrant = false,
         )
     }
 }

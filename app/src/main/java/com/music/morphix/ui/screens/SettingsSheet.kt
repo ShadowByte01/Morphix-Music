@@ -274,6 +274,7 @@ fun SettingsScreen(
     val lockScreenTallArtwork by AppSettings.lockScreenTallArtwork.collectAsStateWithLifecycle()
     val lockScreenQuickActions by AppSettings.lockScreenQuickActions.collectAsStateWithLifecycle()
     val lockScreenKeepAwake by AppSettings.lockScreenKeepAwake.collectAsStateWithLifecycle()
+    val lockScreenDarkTheme by AppSettings.lockScreenDarkTheme.collectAsStateWithLifecycle()
     val reduceAnimation by AppSettings.reduceAnimation.collectAsStateWithLifecycle()
     val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
     val disableBlendEffects by AppSettings.disableBlendEffects.collectAsStateWithLifecycle()
@@ -1737,6 +1738,24 @@ fun SettingsScreen(
                     ),
                     selectedIndex = if (lockScreenLargeClock) 0 else 1,
                     onSelect = { AppSettings.setLockScreenLargeClock(it == 0) },
+                    enabled = lockScreenPlayer,
+                    modifier = Modifier.padding(start = ROW_INSET, end = ROW_INSET, bottom = 14.dp),
+                )
+            }
+            val lockScreenThemeTitle = stringResource(R.string.lock_screen_theme)
+            row(lockScreenThemeTitle, "theme", "dark", "light", "sketch", "lock screen") {
+                SettingsRow(
+                    icon = SfIcons.AutoAwesome,
+                    title = lockScreenThemeTitle,
+                    subtitle = stringResource(R.string.lock_screen_theme_subtitle),
+                )
+                SegmentedControl(
+                    options = listOf(
+                        stringResource(R.string.lock_screen_theme_dark),
+                        stringResource(R.string.lock_screen_theme_light),
+                    ),
+                    selectedIndex = if (lockScreenDarkTheme) 0 else 1,
+                    onSelect = { AppSettings.setLockScreenDarkTheme(it == 0) },
                     enabled = lockScreenPlayer,
                     modifier = Modifier.padding(start = ROW_INSET, end = ROW_INSET, bottom = 14.dp),
                 )

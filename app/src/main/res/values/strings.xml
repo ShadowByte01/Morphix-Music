@@ -429,6 +429,10 @@
     <string name="lock_screen_clock_subtitle">A compact line beside the date, or the large clock above the artwork</string>
     <string name="lock_screen_clock_compact">Compact</string>
     <string name="lock_screen_clock_large">Large</string>
+    <string name="lock_screen_theme">Player theme</string>
+    <string name="lock_screen_theme_subtitle">Black-and-white sketch style for the clock, player card and lyrics</string>
+    <string name="lock_screen_theme_dark">Dark</string>
+    <string name="lock_screen_theme_light">Light</string>
     <string name="lock_screen_animated_artwork">Animated artwork</string>
     <string name="lock_screen_animated_artwork_subtitle">Plays Canvas and motion covers on the lock screen. Spotify Canvas fills the screen</string>
     <string name="lock_screen_tall_artwork">Tall artwork</string>

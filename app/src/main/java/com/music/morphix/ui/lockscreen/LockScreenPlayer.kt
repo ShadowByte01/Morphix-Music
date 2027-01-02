@@ -145,6 +145,10 @@ import com.music.morphix.ui.player.FullArtworkBlurBackdrop
 import com.music.morphix.ui.player.PlayerPlatform
 import com.music.morphix.ui.player.rememberCanvasArtwork
 import com.music.morphix.ui.player.rememberFullArtworkBlurImage
+import com.music.morphix.ui.sketch.SketchFill
+import com.music.morphix.ui.sketch.SketchTheme
+import com.music.morphix.ui.sketch.sketchBox
+import com.music.morphix.ui.sketch.sketchCircle
 import dev.chrisbanes.haze.ExperimentalHazeApi
 import dev.chrisbanes.haze.HazeEffectScope
 import dev.chrisbanes.haze.HazeState
@@ -248,10 +252,11 @@ internal fun LockScreenPlayer(
         lift.animateTo(0f, spring(dampingRatio = 0.82f, stiffness = 380f))
     }
 
+    val sketch = SketchTheme.colors
     BoxWithConstraints(
         Modifier
             .fillMaxSize()
-            .background(Color.Black)
+            .background(sketch.paper)
             .pointerInput(unlockPx) {
                 // Anywhere on the screen, as long as the drag is mostly upward
                 // and nothing under it (the scrubber) has taken it first.
@@ -494,47 +499,51 @@ private fun LockScreenSleeve(
             }
         }
 
-        // The blur under the status bar and the clock: the sleeve's top edge
-        // goes soft rather than ending at the glass.
+        val sketch = SketchTheme.colors
+        // Subtle sketch-paper veil behind the status bar and clock so the
+        // Patrick Hand clock pops cleanly over bright or dark artwork.
         Box(
             Modifier
                 .fillMaxWidth()
                 .height(topBlurHeight)
-                .lockGlass(haze, edgeBlurStyle) {
-                    mask = Brush.verticalGradient(0f to Color.Black, 0.55f to Color.Black.copy(alpha = 0.6f), 1f to Color.Transparent)
-                }
-                .background(Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.32f), 1f to Color.Transparent)),
+                .background(
+                    Brush.verticalGradient(
+                        0f to sketch.paper.copy(alpha = 0.78f),
+                        0.65f to sketch.paper.copy(alpha = 0.40f),
+                        1f to Color.Transparent,
+                    ),
+                ),
         )
 
-        // A Canvas has no blurred cover under its foot to melt into, so the
-        // card and the buttons get a blurred, dimmed band of their own.
+        // Blend the bottom of a full-screen Spotify Canvas into the sketch paper.
         if (spotify && clipShowing) {
             Box(
                 Modifier
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth()
                     .height(height * 0.42f)
-                    .lockGlass(haze, edgeBlurStyle) {
-                        mask = Brush.verticalGradient(0f to Color.Transparent, 0.45f to Color.Black, 1f to Color.Black)
-                    }
-                    .background(Brush.verticalGradient(0f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.38f))),
+                    .background(
+                        Brush.verticalGradient(
+                            0f to Color.Transparent,
+                            1f to sketch.paper.copy(alpha = 0.85f),
+                        ),
+                    ),
             )
         }
 
-        // The lyrics state: everything behind the card blurred and dimmed, as
-        // the main player's lyrics sit on its blurred cover.
-        val lyricsBlur by animateFloatAsState(
+        // The lyrics state: blackboard (Dark) or notebook paper (Light) veil
+        // matching the exact app Sketch UI theme.
+        val lyricsVeil by animateFloatAsState(
             targetValue = if (lyricsOpen) 1f else 0f,
-            animationSpec = tween(if (lyricsOpen) 380 else 280, easing = FastOutSlowInEasing),
+            animationSpec = tween(if (lyricsOpen) 320 else 240, easing = FastOutSlowInEasing),
             label = "lockLyricsBlur",
         )
-        if (lyricsBlur > 0f) {
+        if (lyricsVeil > 0f) {
             Box(
                 Modifier
                     .fillMaxSize()
-                    .graphicsLayer { alpha = lyricsBlur }
-                    .lockGlass(haze, lyricsBlurStyle)
-                    .background(Color.Black.copy(alpha = 0.22f)),
+                    .graphicsLayer { alpha = lyricsVeil }
+                    .background(sketch.paper.copy(alpha = 0.90f)),
             )
         }
 
@@ -808,8 +817,9 @@ private fun LockScreenChrome(
  * clock, rather than the default one at lowercase height.
  */
 @Composable
-private fun LockScreenClock(large: Boolean, haze: HazeState?, modifier: Modifier = Modifier) {
+private fun LockScreenClock(large: Boolean, @Suppress("UNUSED_PARAMETER") haze: HazeState?, modifier: Modifier = Modifier) {
     val context = LocalContext.current
+    val sketch = SketchTheme.colors
     var now by remember { mutableStateOf(LocalDateTime.now()) }
     LaunchedEffect(Unit) {
         while (true) {
@@ -827,49 +837,68 @@ private fun LockScreenClock(large: Boolean, haze: HazeState?, modifier: Modifier
     }
     val family = MaterialTheme.typography.titleLarge.fontFamily
     if (large) {
-        Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(
+            modifier = modifier
+                .sketchBox(
+                    fill = SketchFill.PAPER,
+                    seed = 841L,
+                    strokeWidth = 1.6.dp,
+                    inset = 2.dp,
+                    jitter = 1.3.dp,
+                    cornerRadius = 18.dp,
+                )
+                .padding(horizontal = 24.dp, vertical = 12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
             Text(
                 text = now.format(dateFormat),
-                style = TextStyle(fontFamily = family, fontSize = 23.sp, fontWeight = FontWeight.W700, letterSpacing = 0.sp),
-                color = Color.White.copy(alpha = 0.84f),
-                modifier = Modifier.additiveChrome(true),
+                style = TextStyle(fontFamily = family, fontSize = 20.sp, fontWeight = FontWeight.W600, letterSpacing = 0.sp),
+                color = sketch.graphite,
             )
             val timeStyle = TextStyle(
                 fontFamily = family,
-                fontSize = 104.sp,
-                lineHeight = 104.sp,
-                fontWeight = FontWeight.W800,
-                letterSpacing = (-2).sp,
-                fontFeatureSettings = CLOCK_FEATURES,
+                fontSize = 78.sp,
+                lineHeight = 82.sp,
+                fontWeight = FontWeight.W700,
+                letterSpacing = (-1).sp,
                 lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.Both),
             )
-            if (haze != null) {
-                GlassText(now.format(timeFormat), timeStyle, haze, Modifier.padding(top = LARGE_CLOCK_GAP))
-            } else {
-                Text(now.format(timeFormat), style = timeStyle, color = Color.White)
-            }
+            Text(
+                text = now.format(timeFormat),
+                style = timeStyle,
+                color = sketch.ink,
+                modifier = Modifier.padding(top = 4.dp),
+            )
         }
         return
     }
-    Row(modifier, verticalAlignment = Alignment.Bottom) {
+    Row(
+        modifier = modifier
+            .sketchBox(
+                fill = SketchFill.PAPER,
+                seed = 847L,
+                strokeWidth = 1.4.dp,
+                inset = 2.dp,
+                jitter = 1.1.dp,
+                cornerRadius = 14.dp,
+            )
+            .padding(horizontal = 16.dp, vertical = 7.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         Text(
             text = now.format(timeFormat),
             style = TextStyle(
                 fontFamily = family,
-                fontSize = 25.sp,
-                fontWeight = FontWeight.W800,
-                letterSpacing = (-0.2).sp,
-                fontFeatureSettings = CLOCK_FEATURES,
+                fontSize = 23.sp,
+                fontWeight = FontWeight.W700,
             ),
-            color = Color.White.copy(alpha = 0.86f),
-            modifier = Modifier.additiveChrome(true),
+            color = sketch.ink,
         )
-        Spacer(Modifier.width(22.dp))
+        Spacer(Modifier.width(14.dp))
         Text(
             text = now.format(dateFormat),
-            style = TextStyle(fontFamily = family, fontSize = 25.sp, fontWeight = FontWeight.W700, letterSpacing = (-0.2).sp),
-            color = VibrantChromeInk,
-            modifier = Modifier.vibrantChrome(true),
+            style = TextStyle(fontFamily = family, fontSize = 20.sp, fontWeight = FontWeight.W500),
+            color = sketch.graphite,
         )
     }
 }
@@ -1038,48 +1067,54 @@ private fun MediaCard(
         onToggleLyrics = onToggleLyrics,
         swipe = swipe,
         modifier = modifier
-            .clip(CardShape)
-            .lockGlass(haze, cardGlassStyle)
-            .border(0.8.dp, Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.30f), Color.White.copy(alpha = 0.12f))), CardShape)
-            .padding(start = 18.dp, end = 18.dp, top = 16.dp, bottom = 6.dp),
+            .sketchBox(
+                fill = SketchFill.PAPER,
+                seed = 881L,
+                strokeWidth = 2.dp,
+                inset = 2.dp,
+                jitter = 1.6.dp,
+                cornerRadius = 22.dp,
+            )
+            .padding(start = 18.dp, end = 18.dp, top = 16.dp, bottom = 8.dp),
     )
 }
 
 private val QUICK_ACTION_SIZE = 52.dp
 
-/** A round glass button in the bottom corners — the flashlight and the camera. */
+/** A round hand-drawn Sketch button in the bottom corners — flashlight and open app. */
 @Composable
 private fun QuickAction(
     icon: Painter,
     iconSize: DpSize,
     contentDescription: String,
     active: Boolean,
-    haze: HazeState,
+    @Suppress("UNUSED_PARAMETER") haze: HazeState,
     onClick: () -> Unit,
 ) {
+    val sketch = SketchTheme.colors
     Box(
         Modifier
             .size(QUICK_ACTION_SIZE)
-            .clip(CircleShape)
-            .then(
-                if (active) Modifier.background(Color.White)
-                else Modifier.lockGlass(haze, buttonGlassStyle),
+            .sketchCircle(
+                fill = if (active) SketchFill.INK else SketchFill.PAPER,
+                seed = if (contentDescription.hashCode() != 0) (contentDescription.hashCode().toLong() and 0x7FFFFFFFL) else 911L,
+                strokeWidth = 1.6.dp,
+                inset = 1.5.dp,
+                jitter = 1.1.dp,
             )
-            .border(0.8.dp, Color.White.copy(alpha = if (active) 0f else 0.18f), CircleShape)
+            .clip(CircleShape)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
-                indication = ripple(color = if (active) Color.Black else Color.White),
+                indication = ripple(color = if (active) sketch.paper else sketch.ink),
                 onClick = onClick,
             ),
         contentAlignment = Alignment.Center,
     ) {
-        // Dodged into the glass as the card's glyphs are, so the cover's
-        // colour comes through. Lit, the torch is solid black on white.
         Icon(
             painter = icon,
             contentDescription = contentDescription,
-            tint = if (active) Color.Black else VibrantChromeInk,
-            modifier = Modifier.size(iconSize).vibrantChrome(!active),
+            tint = if (active) sketch.paper else sketch.ink,
+            modifier = Modifier.size(iconSize),
         )
     }
 }
@@ -1092,7 +1127,7 @@ private fun HomeIndicator(modifier: Modifier = Modifier) {
             .width(140.dp)
             .height(5.dp)
             .clip(CircleShape)
-            .background(Color.White),
+            .background(SketchTheme.colors.ink),
     )
 }
 
