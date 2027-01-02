@@ -1041,7 +1041,11 @@ private fun MorphixApp(
     // order never imposes itself on another, and every page keeps its own
     // across visits.
     val detailSongSorts by AppSettings.detailSongSorts.collectAsStateWithLifecycle()
-    val songSort = topDetail?.browseId?.let { detailSongSorts[it] } ?: SongSort.DEFAULT
+    val songSort = if (topDetail?.browseId == com.music.morphix.ui.screens.HISTORY_FOLDER_BROWSE_ID) {
+        SongSort.DEFAULT
+    } else {
+        topDetail?.browseId?.let { detailSongSorts[it] } ?: SongSort.DEFAULT
+    }
     var songSortMenuOpen by remember { mutableStateOf(false) }
     // A device folder's equivalents — its sort and whether it is a grid —
     // kept apart for Downloads and shared by every other folder, as they
@@ -1188,7 +1192,8 @@ private fun MorphixApp(
     }
     val controller = rememberMediaController()
     val player = rememberPlayerState(controller)
-    LaunchedEffect(player.song?.videoId, player.song?.localUri) {
+    LaunchedEffect(player.song?.videoId, player.song?.localUri, player.isPlaying) {
+        if (!player.isPlaying) return@LaunchedEffect
         val current = player.song ?: return@LaunchedEffect
         com.music.morphix.data.LocalHistoryStore.record(current)
     }
@@ -3479,7 +3484,8 @@ private fun MorphixApp(
                                 // this same release page: the header any playlist has, then
                                 // Songs / Artists / Albums under it. An album or artist
                                 // picked there opens as a page of its own — see LocalGroups.
-                                val folder = if (page.browseId.isDeviceFolder()) {
+                                val isHistory = page.browseId == com.music.morphix.ui.screens.HISTORY_FOLDER_BROWSE_ID
+                                val folder = if (page.browseId.isDeviceFolder() && !isHistory) {
                                     val isDownloads = page.browseId == "local:downloads"
                                     val isCache = page.browseId == CACHE_FOLDER_BROWSE_ID
                                     // The whole device: the one folder that is an offline

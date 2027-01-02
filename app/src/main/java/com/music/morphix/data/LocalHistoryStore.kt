@@ -60,7 +60,13 @@ object LocalHistoryStore {
             if (this::prefs.isInitialized) return
             appContext = context.applicationContext
             prefs = appContext.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
-            _entries.value = readAll()
+            val rawLoaded = readAll()
+            val normalized = normalize(rawLoaded)
+            _entries.value = normalized
+            if (normalized != rawLoaded) {
+                prefs.edit().putString(KEY_ENTRIES, encodeEntries(normalized).toString()).apply()
+                needsInitialMirror = true
+            }
             val savedName = prefs.getString(KEY_USER_NAME, null)?.trim().orEmpty()
             if (savedName.isNotBlank()) {
                 _userName.value = savedName
@@ -107,21 +113,37 @@ object LocalHistoryStore {
         scheduleDeviceMirror()
     }
 
+    /**
+     * Sorts history strictly newest-first and keeps only the latest play for
+     * each unique song key (local URI for device files, videoId for streams).
+     */
+    private fun normalize(list: List<LocalHistoryEntry>): List<LocalHistoryEntry> {
+        val seen = HashSet<String>()
+        return list
+            .filter { entry ->
+                val key = LocalLikedSongs.keyOf(entry.song)
+                key.isNotBlank() && entry.song.title.isNotBlank()
+            }
+            .sortedByDescending { it.playedAtMs }
+            .filter { entry -> seen.add(LocalLikedSongs.keyOf(entry.song)) }
+            .take(MAX_ENTRIES)
+    }
+
     fun record(song: Song, timestampMs: Long = System.currentTimeMillis()) {
         val key = LocalLikedSongs.keyOf(song)
         if (key.isBlank() || song.title.isBlank()) return
         synchronized(lock) {
             val current = _entries.value
             val latest = current.firstOrNull()
-            // Avoid spamming duplicate back-to-back entries within 15 seconds.
+            // Skip redundant writes if this exact song is already at the top within 15 seconds.
             if (latest != null &&
                 LocalLikedSongs.keyOf(latest.song) == key &&
                 timestampMs - latest.playedAtMs < 15_000L
             ) {
                 return
             }
-            val updated = (listOf(LocalHistoryEntry(song, timestampMs)) + current)
-                .take(MAX_ENTRIES)
+            // Remove any older occurrence so each song appears only once at its latest position.
+            val updated = normalize(listOf(LocalHistoryEntry(song, timestampMs)) + current)
             _entries.value = updated
             if (this::prefs.isInitialized) {
                 prefs.edit().putString(KEY_ENTRIES, encodeEntries(updated).toString()).apply()
@@ -233,13 +255,16 @@ object LocalHistoryStore {
         if (timestampMs <= 0L) return ""
         val now = Calendar.getInstance()
         val then = Calendar.getInstance().apply { timeInMillis = timestampMs }
+        val yesterday = Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, -1) }
         val timeFmt = SimpleDateFormat("h:mm a", Locale.getDefault())
         val timeStr = timeFmt.format(Date(timestampMs))
-        val sameYear = now.get(Calendar.YEAR) == then.get(Calendar.YEAR)
-        val dayDiff = now.get(Calendar.DAY_OF_YEAR) - then.get(Calendar.DAY_OF_YEAR)
+        val isToday = now.get(Calendar.YEAR) == then.get(Calendar.YEAR) &&
+            now.get(Calendar.DAY_OF_YEAR) == then.get(Calendar.DAY_OF_YEAR)
+        val isYesterday = yesterday.get(Calendar.YEAR) == then.get(Calendar.YEAR) &&
+            yesterday.get(Calendar.DAY_OF_YEAR) == then.get(Calendar.DAY_OF_YEAR)
         return when {
-            sameYear && dayDiff == 0 -> "Today · $timeStr"
-            sameYear && dayDiff == 1 -> "Yesterday · $timeStr"
+            isToday -> "Today · $timeStr"
+            isYesterday -> "Yesterday · $timeStr"
             else -> SimpleDateFormat("MMM d · h:mm a", Locale.getDefault()).format(Date(timestampMs))
         }
     }
@@ -318,7 +343,7 @@ object LocalHistoryStore {
             val root = JSONObject(raw)
             val historyArr = root.optJSONArray("history")
             if (historyArr != null && historyArr.length() > 0 && needHistory) {
-                val restored = decodeEntries(historyArr.toString()).take(MAX_ENTRIES)
+                val restored = normalize(decodeEntries(historyArr.toString()))
                 if (restored.isNotEmpty()) {
                     synchronized(lock) {
                         _entries.value = restored

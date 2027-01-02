@@ -3424,18 +3424,20 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 nonEmpty(merged) { "No liked songs yet — tap the star on any song!" }
             }
             browseId == com.music.morphix.ui.screens.HISTORY_FOLDER_BROWSE_ID -> {
-                val localEntries = com.music.morphix.data.LocalHistoryStore.entries.value.map { entry ->
-                    val ts = com.music.morphix.data.LocalHistoryStore.formatPlayedAt(entry.playedAtMs)
-                    if (ts.isNotBlank()) entry.song.copy(downloadFormat = ts) else entry.song
-                }
+                val localEntries = com.music.morphix.data.LocalHistoryStore.entries.value
+                    .sortedByDescending { it.playedAtMs }
+                    .map { entry ->
+                        val ts = com.music.morphix.data.LocalHistoryStore.formatPlayedAt(entry.playedAtMs)
+                        entry.song.copy(
+                            downloadFormat = ts.takeIf { it.isNotBlank() },
+                            localDateAddedSeconds = if (entry.playedAtMs > 0L) entry.playedAtMs / 1000L else entry.song.localDateAddedSeconds,
+                        )
+                    }
                 val ytHistory = (history.value as? UiState.Success)?.data.orEmpty()
                 val seen = HashSet<String>()
-                val merged = localEntries + ytHistory.filter { yt ->
-                    localEntries.none { it.videoId == yt.videoId && it.videoId.isNotBlank() }
-                }
-                val finalList = merged.filterIndexed { _, s ->
-                    val key = "${s.videoId}:${s.downloadFormat.orEmpty()}"
-                    seen.add(key)
+                val finalList = (localEntries + ytHistory).filter { song ->
+                    val key = com.music.morphix.data.LocalLikedSongs.keyOf(song)
+                    key.isNotBlank() && seen.add(key)
                 }
                 nonEmpty(finalList) { "No listening history yet — play a song and it will show up here with the time!" }
             }
