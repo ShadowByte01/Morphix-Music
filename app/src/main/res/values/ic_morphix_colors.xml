@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- for a black icon: set this to #1A1A1A and the foreground colours to #FAFAF7 -->
+    <color name="ic_morphix_background">#FAFAF7</color>
+</resources>

@@ -2255,9 +2255,35 @@ fun SettingsScreen(
                 )
             }
             val appIconTitle = stringResource(R.string.app_icon)
-            row(appIconTitle, "icon", "launcher", "logo") {
+            row(appIconTitle, "icon", "launcher", "logo", "auto", "shape") {
                 var selectedIcon by remember { mutableStateOf(AppIcon.current(context)) }
-                SettingsRow(icon = SfIcons.Apps, title = appIconTitle)
+                var autoIcon by remember { mutableStateOf(AppIcon.isAuto(context)) }
+                val autoTitle = stringResource(R.string.app_icon_auto)
+                val autoSubtitle = "${AppIcon.detectedShapeLabel()} · follows theme"
+                SettingsRow(
+                    icon = SfIcons.Apps,
+                    title = appIconTitle,
+                    subtitle = if (autoIcon) "Auto · ${AppIcon.detectedShapeLabel()}" else stringResource(selectedIcon.labelRes),
+                )
+                SettingsRow(
+                    icon = SfIcons.Apps,
+                    title = autoTitle,
+                    subtitle = autoSubtitle,
+                    trailing = {
+                        IosSwitch(
+                            checked = autoIcon,
+                            onCheckedChange = { enabled ->
+                                autoIcon = enabled
+                                selectedIcon = AppIcon.setAuto(context, enabled)
+                            },
+                        )
+                    },
+                    onClick = {
+                        val next = !autoIcon
+                        autoIcon = next
+                        selectedIcon = AppIcon.setAuto(context, next)
+                    },
+                )
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -2272,6 +2298,7 @@ fun SettingsScreen(
                                 .width(84.dp)
                                 .clip(RoundedCornerShape(16.dp))
                                 .clickable {
+                                    autoIcon = false
                                     selectedIcon = option
                                     AppIcon.apply(context, option)
                                 }

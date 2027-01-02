@@ -158,6 +158,8 @@ class MorphixApplication : Application(), SingletonImageLoader.Factory, Configur
             CoroutineScope(Dispatchers.IO).launch { Innertube.ensureSessionScope() }
         }
         AppSettings.init(this, authStore)
+        // Automatically picks the adaptive Morphix icon matching this phone's theme/shape.
+        runCatching { AppIcon.applyAutoIfEnabled(this) }
         // The durable scrobble queue: it has to be open before the first listen
         // can be accepted, and delivery starts from the flush below.
         ScrobbleRetry.install(this)

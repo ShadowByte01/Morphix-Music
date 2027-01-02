@@ -4,7 +4,15 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <!-- Full-bleed sketch paper background -->
     <path
         android:fillColor="#FAFAF7"
         android:pathData="M0,0h108v108h-108z" />
+    <!-- Subtle hand-drawn diagonal hatching lines across the full 108dp canvas -->
+    <path
+        android:pathData="M-10,14 L14,-10 M-10,22 L22,-10 M-10,30 L30,-10 M-10,38 L38,-10 M-10,46 L46,-10 M-10,54 L54,-10 M-10,62 L62,-10 M-10,70 L70,-10 M-10,78 L78,-10 M-10,86 L86,-10 M-10,94 L94,-10 M-10,102 L102,-10 M-10,110 L110,-10 M-2,118 L118,-2 M6,118 L118,6 M14,118 L118,14 M22,118 L118,22 M30,118 L118,30 M38,118 L118,38 M46,118 L118,46 M54,118 L118,54 M62,118 L118,62 M70,118 L118,70 M78,118 L118,78 M86,118 L118,86 M94,118 L118,94 M102,118 L118,102"
+        android:strokeWidth="0.65"
+        android:strokeColor="#1A1A1A"
+        android:strokeAlpha="0.22"
+        android:strokeLineCap="round" />
 </vector>

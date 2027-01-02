@@ -1,0 +1,11 @@
+Morphix app icon
+
+1. In app/src/main/res/ delete the old ic_launcher* files in every mipmap-* folder
+   (old .webp or .png files with the same name stop the build).
+2. Copy everything inside res/ into app/src/main/res/.
+3. In AndroidManifest.xml check:  android:icon="@mipmap/ic_launcher"
+   android:roundIcon="@mipmap/ic_launcher_round"
+4. Uninstall the old app or restart the phone if the launcher still shows the old icon.
+
+If you give this to your AI agent: "Replace the launcher icon using the res folder in
+this pack, following HOW-TO.txt. Check for activity-alias icons too. Change nothing else."
